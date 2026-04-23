@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Evolving AI — Neuroevolution Demos</title>
+  <style>
+    :root {
+      --bg:    #080c14;
+      --panel: #0f1520;
+      --text:  #e6edf3;
+      --muted: #8b949e;
+      --accent:#3fb950;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 3rem 1.5rem;
+    }
+    h1 { font-size: 1.6rem; font-weight: 700; margin: 0 0 0.5rem; }
+    .subtitle { color: var(--muted); font-size: 1rem; margin-bottom: 2.5rem; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1.25rem;
+      width: 100%;
+      max-width: 900px;
+    }
+    a.card {
+      background: var(--panel);
+      border: 1px solid #1e2a3a;
+      border-radius: 10px;
+      padding: 1.25rem 1.5rem;
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color 0.15s, background 0.15s;
+    }
+    a.card:hover { border-color: var(--accent); background: #131d2e; }
+    .card-title { font-size: 1.05rem; font-weight: 600; margin-bottom: 0.4rem; color: var(--accent); }
+    .card-desc  { font-size: 0.85rem; color: var(--muted); line-height: 1.5; }
+    .tag {
+      display: inline-block;
+      margin-top: 0.75rem;
+      font-size: 0.75rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+      background: #1e2a3a;
+      color: #58a6ff;
+    }
+    footer { margin-top: 3rem; font-size: 0.8rem; color: #3d444d; }
+  </style>
+</head>
+<body>
+  <h1>Evolving AI</h1>
+  <p class="subtitle">Neuroevolution demos — genetic algorithms teaching agents to move</p>
+
+  <div class="grid">
+    <a class="card" href="./biped-evolution/index.html">
+      <div class="card-title">Biped Walker</div>
+      <div class="card-desc">A two-legged robot evolves a stable walking gait using a rigidbody physics engine.</div>
+      <span class="tag">planck.js · 2D physics</span>
+    </a>
+    <a class="card" href="./balance-evolution/index.html">
+      <div class="card-title">Balance Pole</div>
+      <div class="card-desc">Classic cart-pole balancing solved via neuroevolution — a NN learns to keep the pole upright.</div>
+      <span class="tag">custom physics</span>
+    </a>
+    <a class="card" href="./drone-evolution/index.html">
+      <div class="card-title">Drone Hover</div>
+      <div class="card-desc">A quadrotor drone evolves thrust control to hover and stabilise against disturbances.</div>
+      <span class="tag">Three.js · 3D</span>
+    </a>
+    <a class="card" href="./acrobat-evolution/index.html">
+      <div class="card-title">Acrobat Gymnast</div>
+      <div class="card-desc">A fully-actuated double pendulum learns to swing up and hold a handstand.</div>
+      <span class="tag">Three.js · 3D</span>
+    </a>
+    <a class="card" href="./snake-evolution/index.html">
+      <div class="card-title">Snake Swimmer</div>
+      <div class="card-desc">A 7-segment eel evolves an undulation gait using lateral water drag to propel itself forward.</div>
+      <span class="tag">Three.js · 3D</span>
+    </a>
+  </div>
+
+  <footer>Built with neuroevolution + Three.js · No server required</footer>
+</body>
+</html>

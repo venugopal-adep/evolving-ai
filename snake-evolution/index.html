@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Snake Swimmer — Neuroevolution</title>
+  <style>
+    :root {
+      --bg:    #080c14;
+      --panel: #0f1520;
+      --text:  #e6edf3;
+      --muted: #8b949e;
+      --accent:#3fb950;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      line-height: 1.5;
+    }
+    h1 { font-size: 1.25rem; font-weight: 600; margin: 0 0 0.4rem; }
+    p  { margin: 0; color: var(--muted); font-size: 0.9rem; }
+    .wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1.25rem;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      gap: 1rem;
+      align-items: start;
+      margin-top: 1rem;
+    }
+    @media (max-width: 800px) { .layout { grid-template-columns: 1fr; } }
+
+    .view-wrap {
+      position: relative;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid #1e2a3a;
+    }
+    canvas#view {
+      width: 100%;
+      height: 520px;
+      display: block;
+    }
+    canvas#hud {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+      height: 520px;
+      pointer-events: none;
+    }
+    canvas#chart {
+      width: 100%;
+      height: 120px;
+      display: block;
+      background: var(--panel);
+      border: 1px solid #1e2a3a;
+      border-radius: 8px;
+    }
+    .panel {
+      background: var(--panel);
+      border: 1px solid #1e2a3a;
+      border-radius: 8px;
+      padding: 1rem;
+    }
+    .stat { font-variant-numeric: tabular-nums; font-size: 0.95rem; margin: 0.25rem 0; }
+    .stat strong { color: var(--accent); }
+    button {
+      width: 100%;
+      margin-top: 0.5rem;
+      padding: 0.5rem 0.75rem;
+      border-radius: 6px;
+      border: 1px solid #3d444d;
+      background: #21262d;
+      color: var(--text);
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    button:hover    { background: #30363d; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-warn { border-color: #63451a; }
+    .legend { font-size: 0.8rem; color: var(--muted); margin-top: 0.75rem; }
+    .legend li { margin-bottom: 0.3rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Snake / eel swimmer &mdash; neuroevolution (3D)</h1>
+    <p>A neural network (time + 6 joint angles &rarr; 16 hidden &rarr; 6 torques) evolves
+       an undulation gait for a 7-segment eel. Fitness = horizontal distance per second.
+       Converges in ~30&ndash;60 generations.</p>
+
+    <div class="layout">
+      <div>
+        <div class="view-wrap">
+          <canvas id="view" width="780" height="520"></canvas>
+          <canvas id="hud"  width="780" height="520"></canvas>
+        </div>
+        <canvas id="chart" width="780" height="120" style="margin-top:0.5rem"></canvas>
+      </div>
+
+      <div class="panel">
+        <div class="stat">Generation: <strong id="gen">0</strong></div>
+        <div class="stat">Best (this gen): <strong id="fit">—</strong></div>
+        <div class="stat">Best (ever): <strong id="fitBest">—</strong></div>
+        <div class="stat">Speed (replay): <strong id="spd">—</strong></div>
+        <div class="stat">Mode: <span id="mode">Idle</span></div>
+
+        <button id="btnEvo"  type="button">Run evolution</button>
+        <button id="btnPlay" type="button" disabled>Replay best</button>
+        <button id="btnStop" class="btn-warn" type="button" disabled>Stop</button>
+
+        <ul class="legend">
+          <li><span style="color:var(--accent)">Head segment</span> = bright green</li>
+          <li>Body segments shade from green → teal → blue</li>
+          <li><span style="color:#58a6ff">Blue arrows</span> = joint torques</li>
+          <li>Water drag resists both linear and angular motion</li>
+          <li>Fitness = avg horizontal speed (body COM) over 8 s</li>
+          <li>During replay, <strong>click &amp; drag</strong> to rotate the view</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./snake.js"></script>
+</body>
+</html>

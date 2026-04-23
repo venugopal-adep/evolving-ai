@@ -1,0 +1,22 @@
+{
+  "name": "evolving-ai",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "demo:biped":    "npx --yes serve biped-evolution -p 3456",
+    "demo:balance":  "npx --yes serve balance-evolution -p 3457",
+    "demo:drone":    "npx --yes serve . -p 3458",
+    "demo:acrobat":  "npx --yes serve . -p 3459",
+    "demo:snake":    "npx --yes serve . -p 3460"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "planck": "^1.5.0",
+    "three": "^0.163.0"
+  }
+}

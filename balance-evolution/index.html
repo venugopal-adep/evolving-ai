@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Self-balancing Pole</title>
+  <style>
+    :root {
+      --bg:     #0e1116;
+      --panel:  #161b24;
+      --text:   #e6edf3;
+      --muted:  #8b949e;
+      --accent: #3fb950;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      line-height: 1.5;
+    }
+    h1 { font-size: 1.25rem; font-weight: 600; margin: 0 0 0.4rem; }
+    p  { margin: 0; color: var(--muted); font-size: 0.9rem; }
+    .wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1.25rem;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      gap: 1rem;
+      align-items: start;
+      margin-top: 1rem;
+    }
+    @media (max-width: 800px) { .layout { grid-template-columns: 1fr; } }
+    canvas#view {
+      width: 100%;
+      height: 380px;
+      display: block;
+      background: linear-gradient(180deg, #131820 0%, #0d1016 100%);
+      border: 1px solid #2d333b;
+      border-radius: 8px;
+    }
+    canvas#chart {
+      width: 100%;
+      height: 120px;
+      display: block;
+      background: var(--panel);
+      border: 1px solid #2d333b;
+      border-radius: 8px;
+    }
+    .panel {
+      background: var(--panel);
+      border: 1px solid #2d333b;
+      border-radius: 8px;
+      padding: 1rem;
+    }
+    .stat { font-variant-numeric: tabular-nums; font-size: 0.95rem; margin: 0.25rem 0; }
+    .stat strong { color: var(--accent); }
+    button {
+      width: 100%;
+      margin-top: 0.5rem;
+      padding: 0.5rem 0.75rem;
+      border-radius: 6px;
+      border: 1px solid #3d444d;
+      background: #21262d;
+      color: var(--text);
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    button:hover    { background: #30363d; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-warn { border-color: #63451a; }
+    .legend {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 0.75rem;
+    }
+    .legend li { margin-bottom: 0.3rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Self-balancing pole &mdash; neuroevolution</h1>
+    <p>A tiny neural network (4 &rarr; 12 &rarr; 1) is evolved to keep an inverted pendulum upright on a sliding cart. No physics engine &mdash; pure math. Converges in ~20 generations.</p>
+
+    <div class="layout">
+      <div>
+        <canvas id="view"  width="780" height="380"></canvas>
+        <canvas id="chart" width="780" height="120" style="margin-top:0.5rem"></canvas>
+      </div>
+
+      <div class="panel">
+        <div class="stat">Generation: <strong id="gen">0</strong></div>
+        <div class="stat">Best (this gen): <strong id="fit">—</strong></div>
+        <div class="stat">Best (ever): <strong id="fitBest">—</strong></div>
+        <div class="stat">Mode: <span id="mode">Idle</span></div>
+
+        <button id="btnEvo"  type="button">Run evolution</button>
+        <button id="btnPlay" type="button" disabled>Replay best</button>
+        <button id="btnStop" class="btn-warn" type="button" disabled>Stop</button>
+
+        <ul class="legend">
+          <li><strong style="color:var(--text)">Green arrow</strong> = force pushing cart right</li>
+          <li><strong style="color:var(--text)">Red arrow</strong> = force pushing cart left</li>
+          <li><strong style="color:var(--text)">Red dashes</strong> = track limits (cart fails here)</li>
+          <li>During replay, <strong style="color:var(--text)">click &amp; drag</strong> left/right to disturb the pole — the controller will recover.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <script src="balance.js"></script>
+</body>
+</html>
